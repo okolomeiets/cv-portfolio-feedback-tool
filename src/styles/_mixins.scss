@@ -1,0 +1,35 @@
+@use './variables' as *;
+
+@mixin section-title(
+  $margin-bottom: 10px,
+  $font-size: 12px,
+  $border-width: 2px,
+  $padding-bottom: 5px,
+  $color: $color-text-title
+) {
+  margin: 0 0 $margin-bottom;
+  color: $color;
+  font-size: $font-size;
+  text-transform: uppercase;
+  border-bottom: solid $border-width $border-color;
+  padding-bottom: $padding-bottom;
+}
+
+@mixin two-col-layout($aside: 320px, $gap: 24px) {
+  display: grid;
+  grid-template-columns: 1fr $aside;
+  gap: $gap;
+  align-items: start;
+}
+
+@mixin card($radius: 12px, $shadow: 0 10px 30px rgba(0, 0, 0, 0.08), $bg: $color-paper) {
+  background: $bg;
+  border-radius: $radius;
+  box-shadow: $shadow;
+}
+
+@mixin btn-base($py: 10px, $px: 20px, $radius: 5px) {
+  border: none;
+  border-radius: $radius;
+  padding: $py $px;
+}

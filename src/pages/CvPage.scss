@@ -1,0 +1,284 @@
+@use '../styles/variables' as *;
+@use '../styles/mixins' as *;
+
+.page {
+  min-height: 100vh;
+  padding: 24px;
+  &__main {
+    @include two-col-layout(320px, 24px);
+  }
+}
+
+.cv-layout {
+  @include two-col-layout(320px, 24px);
+  &__sidebar {
+    @include card(12px, 0 10px 30px rgba(0, 0, 0, 0.08));
+    position: sticky;
+    top: 50px;
+    right: 15px;
+    max-height: 100vh;
+    overflow: auto;
+  }
+  &__review-btn {
+    background: $btn-primary-color;
+    border-radius: 0 5px 5px 0;
+    border: none;
+    padding: 20px 49px;
+    color: $dark-blue;
+    position: fixed;
+    top: 50px;
+    margin-bottom: 16px;
+    z-index: 1;
+  }
+}
+
+.cv-header {
+  &__name {
+    font-size: 18px;
+    text-align: center;
+    margin: 0 0 7px 0;
+  }
+  &__role {
+    margin: 8px 0 10px;
+    font-size: 15px;
+    font-weight: 600;
+  }
+  &__meta {
+    margin: 0;
+    font-size: 11px;
+    color: $color-text;
+    text-align: center;
+    a {
+      text-decoration: none;
+      color: inherit;
+    }
+  }
+  &__meta-divider {
+    margin: 0 5px;
+  }
+}
+
+.cv-section {
+  margin-top: 20px;
+}
+
+.cv-section__title {
+  @include section-title(6px, 11px, 1px, 4px);
+}
+
+@media (max-width: 1024px) {
+  .cv-layout {
+    grid-template-columns: 1fr;
+    margin: 0 15px;
+    &__sidebar {
+      position: static;
+    }
+  }
+}
+
+.cv {
+  &__paper {
+    width: 794px;
+    min-height: 1123px;
+    margin: 50px auto 0;
+    @include card(12px, 0 10px 30px $shadow-color);
+  }
+  &__content {
+    padding: 36px;
+    font-size: 11px;
+  }
+  &__item-header {
+    display: flex;
+    justify-content: space-between;
+  }
+  &__item {
+    display: flex;
+    gap: 16px;
+    margin-bottom: 7px;
+  }
+  &__item-dates {
+    flex: 0 0 68px;
+    white-space: nowrap;
+    color: $color-text;
+  }
+  &__item-content,
+  &__info-row--skills {
+    flex: 1;
+    min-width: 0;
+    color: $color-text;
+  }
+  &__item-company,
+  &__item-institution {
+    display: flex;
+    justify-content: space-between;
+  }
+  &__item-list {
+    padding-left: 30px;
+    margin: 0;
+  }
+  &__item-description {
+    padding-left: 30px;
+    margin: 0;
+    line-height: 18px;
+  }
+  &__item-company-name,
+  &__item-institution-name {
+    color: $color-text-title;
+    font-weight: bold;
+  }
+  &__item-role,
+  &__item-degree {
+    font-style: italic;
+    margin: 2px 0;
+  }
+  &__info-row {
+    color: $color-text;
+    display: flex;
+    gap: 16px;
+  }
+  &__info-col--labels {
+    flex: 0 0 80px;
+  }
+  &__info-label,
+  &__info-value {
+    margin: 0 0 10px 0;
+  }
+  &__item-list-item {
+    margin-bottom: 3px;
+  }
+}
+
+.comments {
+  &__title {
+    padding: 25px 0 25px 25px;
+    margin: 0;
+  }
+  &__empty {
+    padding: 0 0 25px 25px;
+    margin: 0;
+  }
+  &__list {
+    margin: 0;
+    list-style: none;
+    padding: 0 10px 10px;
+  }
+  &__item {
+    font-size: 12px;
+    margin: 0;
+    padding: 5px;
+    &:nth-child(odd) {
+      background: $odd-line-bg;
+    }
+    &:nth-child(even) {
+      background: $even-line-bg;
+    }
+  }
+  &__text {
+    margin: 0 0 5px 0;
+  }
+  &__date {
+    color: grey;
+    font-size: 11px;
+  }
+}
+
+.modal {
+  position: fixed;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  z-index: 100;
+  &__btn {
+    @include btn-base;
+  }
+  &__btn--secondary {
+    background: $btn-secondary-color;
+  }
+  &__btn--primary {
+    background: $btn-primary-color;
+    color: $dark-blue;
+    margin-left: 10px;
+  }
+  &__error {
+    color: $error-color;
+    font-size: 12px;
+  }
+  &__backdrop {
+    position: absolute;
+    background: $shadow-color;
+    inset: 0;
+  }
+  &__textarea {
+    width: 100%;
+    margin-top: 12px;
+    resize: vertical;
+    border: solid 1px $border-grey;
+    &:focus-visible {
+      border: solid 1px $border-focus;
+      border-radius: 0;
+      outline: none;
+    }
+  }
+  &__actions {
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+    margin-top: 12px;
+  }
+  &__content {
+    position: relative;
+    width: min(560px, calc(100vw - 32px));
+    padding: 16px;
+    @include card(12px, 0 10px 30px $shadow-color);
+  }
+  &__textarea--error {
+    border-color: $error-color;
+  }
+}
+
+@media (max-width: 1100px) {
+  .page__main {
+    grid-template-columns: 1fr;
+  }
+
+  .cv__paper {
+    width: 100%;
+    min-height: auto;
+  }
+}
+
+@media (max-width: 767px) {
+  .cv-layout__review-btn {
+    background-image: url('../public/icon-pencil.svg');
+    background-size: 30px;
+    background-position: 50% 50%;
+    background-repeat: no-repeat;
+    top: 25px;
+    right: 10px;
+    font-size: 0;
+    width: 60px;
+    height: 60px;
+    padding: 0;
+    border-radius: 50%;
+    opacity: 0.8;
+  }
+  .modal__actions {
+    display: block;
+  }
+  .modal__error {
+    margin-bottom: 10px;
+    display: block;
+  }
+}
+
+@media (max-width: 1024px) {
+  .cv__content {
+    padding: 20px;
+  }
+}
+
+@media (min-width: 1100px) and (max-width: 1153px) {
+  .cv-layout {
+    @include two-col-layout(265px, 24px);
+  }
+}
